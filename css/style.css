@@ -134,8 +134,8 @@ figcaption{margin-top:12px;color:var(--soft)}
 .repos em{text-align:right;font-style:normal;font-weight:600}
 
 .about .wrap{display:grid;grid-template-columns:.8fr 1fr;gap:56px clamp(32px,6vw,88px);align-items:center}
-.photo{overflow:hidden;border-radius:var(--r);background:var(--yellow);aspect-ratio:1;display:flex;align-items:end;justify-content:center}
-.photo img{width:92%;transform-origin:50% 100%}
+.photo{overflow:hidden;border-radius:var(--r);background:var(--yellow);aspect-ratio:1;display:flex;align-items:start;justify-content:center}
+.photo img{flex:none;width:108%;max-width:none;margin-top:4%;transform-origin:50% 85%}
 .bio p{margin-top:20px;max-width:34em}
 .path{position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,40px);padding-top:36px}
 .path::before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:4px;background:var(--link);transform:scaleX(var(--p,1));transform-origin:left}
