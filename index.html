@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edvan Goulart</title>
+<meta name="claude:search" content="Portfólio pessoal de Edvan Goulart, desenvolvedor full stack em PHP, Laravel e Vue.js. Site de uma página com projetos, demonstração interativa de revisão espaçada, trajetória, tecnologias e contato. Visual amarelo, preto e branco com retrato grande na abertura, grade fina, curvas de luz, xícara 3D e animações de rolagem.">
+<meta name="description" content="Edvan Goulart, desenvolvedor full stack em Itaperuna, RJ. Projetos em PHP, Laravel e Vue.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<canvas id="fundo" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#inicio">Edvan Goulart</a>
+  <nav aria-label="Principal">
+    <a href="#inicio">Início</a>
+    <a href="#projetos">Projetos <small>(8)</small></a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button id="abrir" class="menu" aria-label="Abrir menu" aria-haspopup="dialog"><i></i><i></i></button>
+</header>
+
+<dialog id="menu" aria-label="Menu">
+  <button id="fechar" class="menu x" aria-label="Fechar menu"><i></i><i></i></button>
+  <nav aria-label="Menu completo">
+    <a href="#inicio">Início</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <p class="links"><a class="link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=edvangoulart76@gmail.com&amp;su=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail</a><a class="link" href="https://www.linkedin.com/in/edvangoulart/">LinkedIn</a><a class="link" href="https://github.com/EdvanGoulart">GitHub</a></p>
+</dialog>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>
+    <p class="ghost" aria-hidden="true">GOULART</p>
+    <div class="me"><img src="img/edvan-hero.webp" width="1222" height="1287" alt="Edvan Goulart, de camiseta preta"></div>
+    <p class="say">Crio sistemas web completos com PHP, Laravel e Vue.js</p>
+    <div class="name">
+      <p>©2026</p>
+      <h1 aria-label="Edvan Goulart">EDVAN</h1>
+    </div>
+    <a class="snap" href="#projetos">
+      <img src="img/organize-conquistas.webp" width="1262" height="862" alt="Tela de conquistas do Organize">
+      <span><b>Organize</b><em>/Sistema web</em></span>
+    </a>
+    <a class="talk" href="#contato">
+      <img src="img/edvan-hero.webp" width="1222" height="1287" alt="">
+      <span><em>Vamos conversar</em><b>Edvan Goulart</b>Desenvolvedor full stack</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+    </a>
+  </section>
+
+  <section class="band case" id="projetos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Organize</h2>
+        <div>
+          <p class="lead">Meu projeto de graduação: um sistema para o estudante planejar tarefas, revisar o conteúdo na hora certa e acompanhar a própria evolução.</p>
+          <p>Escrevi o back-end em PHP sobre um núcleo MVC próprio, com rotas, sessão, validação e acesso a banco feitos do zero.</p>
+          <p class="meta">2025 a 2026. PHP, Tailwind CSS, JavaScript</p>
+          <a class="link" href="https://github.com/EdvanGoulart/projectOrganize">Código no GitHub</a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="left"><img src="img/organize-dashboard.webp" width="1245" height="909" alt="Painel do Organize com nível, tarefas e evolução de XP"></div>
+        <div class="right"><img src="img/organize-conquistas.webp" width="1262" height="862" alt="Quadro de conquistas do Organize"></div>
+        <div class="main"><img src="img/organize-kanban.webp" width="1241" height="776" alt="Quadro de tarefas do Organize com as colunas Pendente, Andamento, Revisão e Concluído"></div>
+      </div>
+      <div class="demo">
+        <div class="demo-text">
+          <h3>A revisão espaçada por trás do sistema</h3>
+          <p>Cada revisão feita no prazo empurra a próxima para mais longe. Quem atrasa antes da 5ª revisão volta ao começo. Experimente:</p>
+          <div class="actions">
+            <button id="ok" class="btn">Revisei no prazo</button>
+            <button id="late" class="btn outline">Atrasei</button>
+          </div>
+          <p id="status" role="status">Próxima revisão em 3 dias.</p>
+        </div>
+        <ol id="steps" aria-label="Intervalos entre revisões">
+          <li><b>Hoje</b><i></i><span>1ª</span></li>
+          <li><b>1 dia</b><i></i><span>2ª</span></li>
+          <li><b>3 dias</b><i></i><span>3ª</span></li>
+          <li><b>7 dias</b><i></i><span>4ª</span></li>
+          <li><b>30 dias</b><i></i><span>5ª</span></li>
+          <li><b>90 dias</b><i></i><span>6ª+</span></li>
+        </ol>
+      </div>
+
+      <div class="shots">
+        <figure><img loading="lazy" src="img/organize-revisao.webp" width="993" height="842" alt="Resultado de uma revisão de flashcards com 60% de aproveitamento"><figcaption>Ao fim de cada deck, acertos, erros e tempo de estudo.</figcaption></figure>
+        <figure><img loading="lazy" src="img/organize-conquistas.webp" width="1262" height="862" alt="Conquistas com barras de progresso"><figcaption>São 16 conquistas, ligadas a tarefas, revisões e dias seguidos de uso.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band more">
+    <div class="wrap">
+      <h2>Outros projetos</h2>
+      <p class="sub">Feitos durante cursos e na faculdade, para praticar cada tecnologia de ponta a ponta.</p>
+      <div class="cards">
+        <article class="wide">
+          <div class="pic green"><img loading="lazy" src="img/cookin-up.webp" width="1280" height="900" alt="Tela inicial do Cookin'UP"></div>
+          <h3>Cookin'UP</h3>
+          <p>Você escolhe os ingredientes que tem em casa e recebe as receitas possíveis. Vue 3, TypeScript e Vite.</p>
+        </article>
+        <article>
+          <div class="pic books"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Estante com livros do catálogo do Book Wise" id="shelf"></svg></div>
+          <h3>Book Wise</h3>
+          <p>Catálogo de livros com cadastro, busca e avaliações. PHP, SQLite e Tailwind CSS.</p>
+          <a class="link" href="https://github.com/EdvanGoulart/bookwise">Código no GitHub</a>
+        </article>
+        <article class="tracker">
+          <div class="pic blue"><img loading="lazy" src="img/alura-tracker.webp" width="1280" height="560" alt="Tela de tarefas do Alura Tracker com cronômetro"></div>
+          <div>
+            <h3>Alura Tracker</h3>
+            <p>Cronômetro de tarefas separadas por projeto, com filtro e modo escuro. Vue.js, TypeScript e Vuex.</p>
+            <p class="links"><a class="link" href="https://alura-tracker-tau-one.vercel.app">Abrir o site</a><a class="link" href="https://github.com/EdvanGoulart/alura-tracker">Código no GitHub</a></p>
+          </div>
+        </article>
+      </div>
+      <ul class="repos" id="repos">
+        <li><a href="https://github.com/EdvanGoulart/bistro-cafe"><b>Bistrô Café</b><span>Cardápio com painel administrativo e geração de PDF</span><em>PHP</em></a></li>
+        <li><a href="https://github.com/EdvanGoulart/todo-list"><b>Lista de tarefas</b><span>Login, cadastro e CRUD de tarefas</span><em>Laravel</em></a></li>
+        <li><a href="https://github.com/EdvanGoulart/b7mailer"><b>B7Mailer</b><span>Envio de e-mails de cadastro</span><em>Laravel</em></a></li>
+        <li><a href="https://github.com/EdvanGoulart/CRUD-RegistroEntregas"><b>Registro de entregas</b><span>CRUD web com JPA, feito na faculdade</span><em>Java</em></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band about" id="sobre">
+    <div class="wrap">
+      <div class="photo"><img src="img/edvan-hero.webp" width="1222" height="1287" alt="Edvan Goulart, de camiseta preta"></div>
+      <div class="bio">
+        <h2>Sobre mim</h2>
+        <p class="lead">Sou formado em Sistemas de Informação e gosto de resolver problemas com criatividade e eficiência.</p>
+        <p>Fora do código, estou entre games, filmes e séries de ficção científica e livros de desenvolvimento pessoal, que me ajudaram a evoluir e a entender melhor os outros. Acredito no conhecimento compartilhado.</p>
+      </div>
+      <ol class="path">
+        <li><b>2020</b><p>Começo na tecnologia, ainda na faculdade.</p></li>
+        <li><b>2022</b><p>Estágio em DevSecOps na Compass.UOL, com Linux, Docker e Kubernetes.</p></li>
+        <li><b>2022 <small>até hoje</small></b><p>Desenvolvedor na FDC Sistemas.</p></li>
+        <li><b>2025</b><p>Início do Organize, meu projeto de graduação.</p></li>
+      </ol>
+      <dl class="stack">
+        <div><dt>Back-end</dt><dd>PHP, Laravel, Java</dd></div>
+        <div><dt>Front-end</dt><dd>JavaScript, TypeScript, Vue.js, jQuery, HTML, CSS</dd></div>
+        <div><dt>Interface</dt><dd>Tailwind CSS, Bootstrap, Sass</dd></div>
+        <div><dt>Ferramentas</dt><dd>Git, Docker</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Aceito um café</h2>
+      <p class="lead">Tem um projeto ou uma vaga em mente? Vamos conversar.</p>
+      <!-- O botão abre o Gmail com uma mensagem nova já endereçada a você -->
+      <p class="links social">
+        <a class="btn dark" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=edvangoulart76@gmail.com&amp;su=Contato%20pelo%20portf%C3%B3lio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Enviar e-mail</a>
+        <a class="btn line" href="https://www.linkedin.com/in/edvangoulart/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5v11H4zM5.750 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9.5 9h3.4v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.3 2.3 4.3 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H9.5z"/></svg>LinkedIn</a>
+        <a class="btn line" href="https://github.com/EdvanGoulart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.160 19.5c.5.1.680-.22.680-.48v-1.7c-2.780.6-3.370-1.340-3.370-1.340-.46-1.160-1.110-1.470-1.110-1.470-.9-.62.07-.6.07-.6 1 .07 1.530 1.030 1.530 1.030.9 1.530 2.340 1.090 2.910.83.09-.65.35-1.090.63-1.340-2.220-.25-4.560-1.110-4.560-4.940 0-1.090.39-1.990 1.030-2.690-.1-.25-.45-1.270.1-2.650 0 0 .84-.27 2.750 1.030a9.5 9.5 0 0 1 5 0c1.910-1.3 2.750-1.030 2.750-1.030.55 1.380.2 2.4.1 2.650.64.7 1.030 1.6 1.030 2.690 0 3.840-2.340 4.690-4.570 4.930.36.310.68.920.68 1.850v2.750c0 .27.18.580.69.480A10 10 0 0 0 12 2"/></svg>GitHub</a>
+      </p>
+      <p class="addr">ou escreva para edvangoulart76@gmail.com</p>
+    </div>
+    <div class="cupbox"><canvas id="cafe" aria-hidden="true"></canvas>
+    <svg class="cup" viewBox="0 0 420 330" aria-hidden="true">
+      <defs><clipPath id="c"><path d="M70 110H310C310 220 270 285 190 285S70 220 70 110Z"/></clipPath></defs>
+      <ellipse cx="205" cy="300" rx="195" ry="20" fill="#c9a000"/>
+      <ellipse cx="190" cy="288" rx="165" ry="19" fill="#fff"/><path d="M25 288a165 19 0 0 0 330 0c0 24-60 30-165 30S25 312 25 288Z" fill="#e8e4d2"/>
+      <path d="M300 135c75-18 95 25 70 62-20 30-60 42-95 38" fill="none" stroke="#e8e4d2" stroke-width="22" stroke-linecap="round"/>
+      <path d="M70 110H310C310 220 270 285 190 285S70 220 70 110Z" fill="#fff"/>
+      <path d="M225 100H330V300H150C215 270 240 200 225 100Z" fill="#efecdf" clip-path="url(#c)"/>
+      <ellipse cx="190" cy="110" rx="120" ry="24" fill="#fff"/><ellipse cx="190" cy="113" rx="106" ry="18" fill="#4a2413"/><path d="M92 108c30-16 120-18 160-5-50-3-110-3-160 5Z" fill="#8a4a26"/>
+      <g class="steam" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M155 75c-18-22 18-34 0-60"/><path d="M215 75c-18-22 18-34 0-60"/></g>
+    </svg></div>
+  </div>
+  <p class="wrap end"><span>Edvan Goulart, 2026</span><a href="#inicio">Voltar ao topo</a></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="js/cena3d.js"></script>
+</body>
+</html>
