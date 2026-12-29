@@ -6,16 +6,36 @@
   const status = document.getElementById('status');
   let validas = 2;
 
-  const quando = d => d === 0 ? 'hoje' : d === 1 ? 'em 1 dia' : `em ${d} dias`;
+  // Textos da demonstração em cada idioma. O idioma.js define o lang da página.
+  const TEXTOS = {
+    pt: {
+      proxima: d => `Próxima revisão ${d === 0 ? 'hoje' : d === 1 ? 'em 1 dia' : `em ${d} dias`}.`,
+      reinicio: 'Progresso reiniciado. ',
+      mantido: 'Depois da 4ª revisão, o atraso não apaga o progresso. Revise quando puder.',
+    },
+    en: {
+      proxima: d => `Next review ${d === 0 ? 'today' : d === 1 ? 'in 1 day' : `in ${d} days`}.`,
+      reinicio: 'Progress reset. ',
+      mantido: "After the 4th review, being late doesn't erase your progress. Review when you can.",
+    },
+  };
+  let aviso = '';
 
-  const mostrar = (aviso = '') => {
+  const escrever = () => {
+    const t = TEXTOS[document.documentElement.lang === 'en' ? 'en' : 'pt'];
+    status.textContent = aviso === 'mantido' ? t.mantido : (aviso ? t[aviso] : '') + t.proxima(DIAS[validas]);
+  };
+  document.addEventListener('idioma', escrever);
+
+  const mostrar = (novo = '') => {
+    aviso = novo;
     passos.forEach((li, i) => {
       li.classList.toggle('done', i < validas);
       li.classList.toggle('now', i === validas);
       if (i === validas) li.setAttribute('aria-current', 'step');
       else li.removeAttribute('aria-current');
     });
-    status.textContent = `${aviso}Próxima revisão ${quando(DIAS[validas])}.`;
+    escrever();
   };
 
   document.getElementById('ok').addEventListener('click', () => {
@@ -26,9 +46,9 @@
   document.getElementById('late').addEventListener('click', () => {
     if (validas < 4) {
       validas = 0;
-      mostrar('Progresso reiniciado. ');
+      mostrar('reinicio');
     } else {
-      status.textContent = 'Depois da 4ª revisão, o atraso não apaga o progresso. Revise quando puder.';
+      mostrar('mantido');
     }
   });
 
